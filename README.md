@@ -207,4 +207,4 @@ Aucune licence n'est définie pour le moment : tous droits réservés par l'aute
 
 ---
 
-<div align="center">Développé par <b>Kash</b></div>
+<div align="center">Développé par <b>Adate alias Kash</b></div>
