@@ -1,0 +1,5 @@
+qrcode[pil]>=7.4
+pillow>=10
+customtkinter>=5.2,<7
+pystray>=0.19
+tkinterdnd2>=0.4

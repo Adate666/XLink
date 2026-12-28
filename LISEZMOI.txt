@@ -1,0 +1,30 @@
+﻿XLink 10 - partage temporaire d'un dossier ou de fichiers
+
+INSTALLATION
+1. Installez Python 3.10+ depuis python.org (cochez "Add python.exe to PATH").
+2. Décompressez XLink dans un dossier neuf, puis double-cliquez sur build.bat.
+3. Le logiciel est dans dist\XLink.exe. Avec Inno Setup (https://jrsoftware.org/isdl.php),
+   vous obtenez aussi l'installateur dist\XLink-Setup.exe.
+   Un usage commercial d'Inno Setup demande une licence (voir leur site).
+
+PAGES
+- Accueil : dossier ou fichiers, Wi-Fi ou Internet, droits, profils de partage, QR code.
+- Appareils : accepter, bloquer, droits par appareil, envoyer ou demander un fichier.
+- Messages : bloc-notes partagé et discussion.
+- Activité : transferts en cours, envois, historique, fichiers reçus.
+- Outils : lien d'un fichier, code invité, QR du Wi-Fi, écrans, mises à jour.
+- Réglages : limites, langue, thème, mon profil, zone de notification.
+
+A ESSAYER SUR VOTRE PC (non vérifié sur un vrai Windows)
+- Glisser-déposer, icône près de l'horloge, analyse Defender.
+- Écran du PC sur le téléphone, puis contrôle (touchez l'image).
+- Écran Android : "Outils", après activation du débogage sur le téléphone.
+
+A SAVOIR
+- Fermer la fenêtre pendant un partage la range près de l'horloge : quittez depuis l'icône.
+- Ne donnez le contrôle du PC qu'à une personne de confiance.
+- Un lien vers un seul fichier s'ouvre sans mot de passe.
+- Code invité : lecture seule, 1 heure.
+- Mode Wi-Fi : connexion HTTP non chiffrée.
+- Pare-feu Windows : autorisez XLink sur les réseaux privés.
+- Antivirus : un .exe créé avec PyInstaller est parfois signalé à tort.

@@ -1,0 +1,48 @@
+name: Tests et build Windows
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      SIGN_PFX_BASE64: ${{ secrets.SIGN_PFX_BASE64 }}
+      SIGN_PASSWORD: ${{ secrets.SIGN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pyinstaller
+      - run: python -m unittest discover -s tests -v
+      - run: pyinstaller --noconfirm --clean --onefile --noconsole --collect-all customtkinter --collect-all tkinterdnd2 --hidden-import pystray._win32 --hidden-import PIL._tkinter_finder --name XLink --icon icon.ico --add-data "logo.png;." --add-data "icon.ico;." xlink.py
+      - name: Installer Inno Setup
+        run: choco install innosetup --no-progress -y
+      - name: Créer l'installateur
+        shell: pwsh
+        run: |
+          $iscc = Get-ChildItem "C:\Program Files*\Inno Setup *\ISCC.exe" | Select-Object -Last 1
+          & $iscc.FullName installer.iss
+      - name: Signer (seulement si un certificat est configuré)
+        if: ${{ env.SIGN_PFX_BASE64 != '' }}
+        shell: pwsh
+        run: |
+          [IO.File]::WriteAllBytes("$env:RUNNER_TEMP\cert.pfx", [Convert]::FromBase64String($env:SIGN_PFX_BASE64))
+          $tool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Select-Object -Last 1
+          foreach ($file in "dist\XLink.exe", "dist\XLink-Setup.exe") {
+            & $tool.FullName sign /f "$env:RUNNER_TEMP\cert.pfx" /p $env:SIGN_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 $file
+          }
+          Remove-Item "$env:RUNNER_TEMP\cert.pfx"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: XLink-windows
+          path: |
+            dist/XLink.exe
+            dist/XLink-Setup.exe
